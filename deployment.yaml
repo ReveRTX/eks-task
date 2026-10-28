@@ -1,24 +1,39 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
-  name: nginx-app
-
+  name: product-service
 spec:
   replicas: 1
-
   selector:
     matchLabels:
-      app: nginx
-
+      app: product
   template:
     metadata:
       labels:
-        app: nginx
-
+        app: product
     spec:
       containers:
-        - name: nginx
-          image: nginx:stable-alpine
+        - name: product
+          image: rubyaffu14332/product-service:1.0
           ports:
-            - containerPort: 80
+            - containerPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order
+  template:
+    metadata:
+      labels:
+        app: order
+    spec:
+      containers:
+        - name: order
+          image: rubyaffu14332/order-service:1.0
+          ports:
+            - containerPort: 8080

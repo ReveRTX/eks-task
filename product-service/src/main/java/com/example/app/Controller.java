@@ -5,8 +5,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class Controller {
-    @GetMapping("/orders")
-    public String orders() {
-        return "Order Service: Order #101, Status: Confirmed";
+    @GetMapping("/products")
+    public String products() {
+        return "Product Service: Laptop, Phone, Headphones";
     }
 }
